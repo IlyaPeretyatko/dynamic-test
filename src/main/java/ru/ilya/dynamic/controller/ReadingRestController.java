@@ -14,12 +14,13 @@ import java.util.List;
 
 @Tag(name = "Readings", description = "REST API")
 @RestController
+@RequestMapping("/api/readings")
 @RequiredArgsConstructor
 public class ReadingRestController {
     private final ReadingService readingService;
 
     @Operation(summary = "Get all clients with the borrowed books")
-    @GetMapping("/readings")
+    @GetMapping
     public ResponseEntity<List<ReadingResponse>> getAllReadings() {
         return ResponseEntity.ok(readingService.getAllReadings());
     }

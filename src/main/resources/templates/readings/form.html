@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Выдача книги</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Учёт</div>
+            <h1>Выдать книгу</h1>
+        </div>
+    </div>
+    <form class="form-card" action="/readings" th:object="${readingForm}" method="post">
+        <div class="field">
+            <label for="clientId">Клиент</label>
+            <select id="clientId" th:field="*{clientId}" required>
+                <option value="">Выберите клиента</option>
+                <option th:each="client : ${clients}" th:value="${client.id}" th:text="${client.name}"></option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="bookId">Книга</label>
+            <select id="bookId" th:field="*{bookId}" required>
+                <option value="">Выберите книгу</option>
+                <option th:each="book : ${books}" th:value="${book.id}" th:text="${book.title + ' — ' + book.author + ' (' + book.isbn + ')'}"></option>
+            </select>
+        </div>
+        <div class="actions">
+            <button class="button" type="submit" th:disabled="${#lists.isEmpty(clients) or #lists.isEmpty(books)}">Выдать</button>
+            <a class="button secondary" href="/readings">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

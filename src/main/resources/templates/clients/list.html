@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиенты</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Клиенты</div>
+        </div>
+        <a class="button" href="/clients/new">Добавить клиента</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ФИО</th>
+                <th>Дата рождения</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(clients)}">
+                <td colspan="3" class="empty">Клиентов пока нет</td>
+            </tr>
+            <tr th:each="client : ${clients}">
+                <td th:text="${client.name}"></td>
+                <td th:text="${#temporals.format(client.birthDate, 'dd.MM.yyyy')}"></td>
+                <td><a class="edit" th:href="@{/clients/{id}/edit(id=${client.id})}">Изменить</a></td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

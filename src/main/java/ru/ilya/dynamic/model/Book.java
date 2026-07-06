@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,15 +21,12 @@ public class Book {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull
     @Column(name = "title", nullable = false)
     private String title;
 
-    @NotNull
     @Column(name = "author", nullable = false)
     private String author;
 
-    @NotNull
     @Column(name = "isbn", nullable = false, unique = true)
     private String isbn;
 

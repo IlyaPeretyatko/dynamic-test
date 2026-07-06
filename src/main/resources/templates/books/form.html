@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Книги</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Каталог</div>
+            <h1 th:text="${book.id == null ? 'Новая книга' : 'Редактирование книги'}"></h1>
+        </div>
+    </div>
+    <form class="form-card" action="/books/save" th:object="${book}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="field">
+            <label for="title">Название</label>
+            <input id="title" th:field="*{title}" required>
+        </div>
+        <div class="field">
+            <label for="author">Автор</label>
+            <input id="author" th:field="*{author}" required>
+        </div>
+        <div class="field">
+            <label for="isbn">ISBN</label>
+            <input id="isbn" th:field="*{isbn}" required>
+            <p class="error" th:errors="*{isbn}"></p>
+        </div>
+        <div class="actions">
+            <button class="button" type="submit">Сохранить</button>
+            <a class="button secondary" href="/books">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

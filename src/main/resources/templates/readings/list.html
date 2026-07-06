@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Выдачи</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Выданные книги</div>
+        </div>
+        <a class="button" href="/readings/new">Выдать книгу</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Клиент</th>
+                <th>Книга</th>
+                <th>ISBN</th>
+                <th>Дата выдачи</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(readings)}">
+                <td colspan="4" class="empty">Выдач пока нет</td>
+            </tr>
+            <tr th:each="item : ${readings}">
+                <td th:text="${item.name}"></td>
+                <td><strong th:text="${item.title}"></strong><br><span th:text="${item.author}"></span></td>
+                <td th:text="${item.isbn}"></td>
+                <td th:text="${#temporals.format(item.takenAt, 'dd.MM.yyyy HH:mm')}"></td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

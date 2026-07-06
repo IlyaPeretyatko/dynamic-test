@@ -22,12 +22,12 @@ public class Reading {
     private Long id;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne
     @JoinColumn(name = "client_id", nullable = false)
     private Client client;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne
     @JoinColumn(name = "book_id", nullable = false)
     private Book book;
 

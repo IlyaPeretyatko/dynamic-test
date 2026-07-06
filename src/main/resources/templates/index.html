@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <section class="grid">
+        <a class="card" href="/books"><h2>Книги</h2><p>Каталог, добавление и редактирование.</p></a>
+        <a class="card" href="/clients"><h2>Клиенты</h2><p>Список читателей и их данные.</p></a>
+        <a class="card" href="/readings"><h2>Выдачи</h2><p>История и оформление новой выдачи.</p></a>
+    </section>
+</main>
+</body>
+</html>
