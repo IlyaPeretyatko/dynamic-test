@@ -4,3 +4,11 @@ server:
 spring:
   application:
     name: dynamic-test
+  datasource:
+    url: jdbc:postgresql://localhost:5430/dynamic-db
+    username: postgres
+    password: postgres
+  flyway:
+    enable: true
+    locations:
+      - db.migration
