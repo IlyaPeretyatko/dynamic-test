@@ -18,9 +18,11 @@ import java.util.stream.Collectors;
 public class ReadingService {
     private final ReadingRepository readingRepository;
 
-    private final ReadingMapper readingMapper;
     private final ClientRepository clientRepository;
+
     private final BookRepository bookRepository;
+
+    private final ReadingMapper readingMapper;
 
     @Transactional(readOnly = true)
     public List<ReadingResponse> getAllReadings() {
@@ -34,9 +36,9 @@ public class ReadingService {
     public void create(Long clientId, Long bookId) {
         Reading reading = new Reading();
         reading.setClient(clientRepository.findById(clientId)
-                .orElseThrow(() -> new IllegalArgumentException("Клиент не найден: " + clientId)));
+                .orElseThrow(() -> new IllegalArgumentException("Client not found: " + clientId)));
         reading.setBook(bookRepository.findById(bookId)
-                .orElseThrow(() -> new IllegalArgumentException("Книга не найдена: " + bookId)));
+                .orElseThrow(() -> new IllegalArgumentException("Book not found: " + bookId)));
         readingRepository.save(reading);
     }
 }

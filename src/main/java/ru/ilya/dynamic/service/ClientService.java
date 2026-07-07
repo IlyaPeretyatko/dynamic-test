@@ -21,7 +21,7 @@ public class ClientService {
     @Transactional(readOnly = true)
     public Client findById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Клиент не найден: " + id));
+                .orElseThrow(() -> new IllegalArgumentException("Client not found: " + id));
     }
 
     @Transactional

@@ -21,7 +21,7 @@ public class BookService {
     @Transactional(readOnly = true)
     public Book findById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Книга не найдена: " + id));
+                .orElseThrow(() -> new IllegalArgumentException("Book not found: " + id));
     }
 
     @Transactional
